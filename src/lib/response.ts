@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server'
 
 // 成功响应统一格式。
-// 前端只需要判断 code 是否为 0，再读取 data。
+// 前端只需要判断 code 是否为 200，再读取 data。
 export const ok = <T>(data: T, message = 'success') => {
   return NextResponse.json({
-    code: 0,
+    code: 200,
     message,
     data,
   })

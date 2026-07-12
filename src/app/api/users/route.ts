@@ -81,11 +81,11 @@ export async function GET(request: Request) {
 const createUserSchema = z.object({
   username: z.string().min(1, '请输入账号'),
   password: z.string().min(1, '请输入密码'),
-  nickname: z.string().optional(),
-  phone: z.string().optional(),
-  email: z.string().optional(),
+  nickname: z.string().nullable().optional(),
+  phone: z.string().nullable().optional(),
+  email: z.string().nullable().optional(),
   status: z.number().optional(),
-  roleId: z.string().optional(),
+  roleId: z.string().nullable().optional(),
 })
 
 export async function POST(request: Request){
