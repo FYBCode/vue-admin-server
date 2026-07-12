@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+/// 后台用户表。
+/// Prisma 里的 SysUser 会映射到数据库里的 sys_user 表。
+model SysUser {
+  id            BigInt    @id @default(autoincrement())
+  username      String    @unique @db.VarChar(50)
+  password      String    @db.VarChar(255)
+  nickname      String?   @db.VarChar(50)
+  phone         String?   @unique @db.VarChar(20)
+  email         String?   @unique @db.VarChar(100)
+  status        Int       @default(1) @db.TinyInt
+  roleId        BigInt?   @map("role_id")
+  lastLoginTime DateTime? @map("last_login_time")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  // 常用查询字段加索引，提高查询效率。
+  @@index([roleId], map: "idx_role_id")
+  @@index([status], map: "idx_status")
+  // 把 Prisma 模型名 SysUser 映射成数据库表名 sys_user。
+  @@map("sys_user")
+}
